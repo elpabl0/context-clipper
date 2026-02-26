@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-clipper"
+version = "0.1.0"
+description = "Clip markdown/text to a token budget while preserving structure"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Pablito" }]
+keywords = ["markdown", "context", "tokens", "cli"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+]
+
+[project.scripts]
+context-clipper = "context_clipper:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["context_clipper"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
